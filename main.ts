@@ -11,7 +11,11 @@ if (line.length < 1 || line.length > 200) {
 if (/[\r\n]/.test(line)) {
   throw new Error("line must be a single line");
 }
+if (line.trim().length === 0 || line !== line.trim()) {
+  throw new Error("line must not be blank or padded with whitespace");
+}
 
 const outputDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
+console.log(`wrote entry.txt (${line.length} chars)`);
