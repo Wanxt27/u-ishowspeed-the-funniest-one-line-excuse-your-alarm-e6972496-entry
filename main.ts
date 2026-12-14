@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 // The alarm clock's own excuse, in its own voice: one line, English.
 const line =
-  "I did wake you — at 7:00, 7:09, 7:18, and 7:27. You snoozed me every time, so I went back to sleep too.";
+  "I woke you at 7:00, 7:09, 7:18, and 7:27; after four snoozed peace offerings, I signed the treaty and went back to sleep myself.";
 
 if (line.length < 1 || line.length > 200) {
   throw new Error(`line must be 1-200 characters, got ${line.length}`);
